@@ -1,0 +1,30 @@
+# FetchLayer X (Twitter) SDK for JavaScript & TypeScript (@fetchlayer/twitter)
+
+> Official FetchLayer client for X (Twitter) data: real-time tweet search, posts, threads, replies, quotes, video transcripts, profiles, followers and following, as typed JSON. One FetchLayer API key, no X developer account. MIT.
+
+## Install and auth
+- `npm install @fetchlayer/twitter` (Node 18+, ESM and CJS, TypeScript types included)
+- Key: env var FETCHLAYER_API_KEY (free at https://fetchlayer.dev/signin: 30 requests, no card)
+- `const twitter = new FetchLayerTwitter()` reads the key from the environment
+- No code: `npx fetchlayer x` adds the FetchLayer MCP server to Claude Code, Codex, Cursor, VS Code and others
+
+## Methods → docs
+- search (Top, Latest, People, Media, Lists): https://fetchlayer.dev/documentation/twitter
+- getTweetDetail, getTweetReplies, getTweetQuotes, getTweetThread, getVideoTranscript: https://fetchlayer.dev/documentation/twitter
+- getUserProfile → { profile }, getAboutProfile, getUserTweets, getUserReplies: https://fetchlayer.dev/documentation/twitter
+- getFollowers, getFollowing, getVerifiedFollowers → { profiles, nextCursor }: https://fetchlayer.dev/documentation/twitter
+- Helpers: paginate(endpoint, params, { maxPages }), searchTweets(params, { maxPages }), watchSearch({ query, intervalSeconds }), parseTweetDate(createdAt)
+
+## Shapes
+- Tweet: id, createdAt, text, fullText, lang, url, author{handle,name,followersCount,verified}, counts{likes,reposts,replies,quotes,bookmarks,views}, media[], isQuote, quotedTweet, isRetweet, retweetedTweet, conversationId, inReplyToStatusId
+- Paging: pass nextCursor back as cursor with the same other parameters; null means the last page. Billing is per page of results: each page returned is one request credit.
+- Errors: FetchLayerError { status, code, retryable, requestId, retryAfterMs }; retryable errors are retried automatically (maxRetries, default 3).
+
+## Links
+- Repo: https://github.com/fetchlayer-dev/twitter-scraper-js
+- Real-time search recipes: https://github.com/fetchlayer-dev/twitter-search-api
+- Docs: https://fetchlayer.dev/documentation/twitter
+- OpenAPI: https://fetchlayer.dev/documentation/twitter/openapi.json
+- MCP: https://fetchlayer.dev/mcp
+- Pricing: https://fetchlayer.dev/pricing
+- AGENTS.md: https://github.com/fetchlayer-dev/twitter-scraper-js/blob/main/AGENTS.md
