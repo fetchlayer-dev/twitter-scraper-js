@@ -1,34 +1,4 @@
 export { FetchLayerError } from './errors';
-export { FetchLayerTwitter, createTwitterClient } from './client';
-export type {
-  FetchLayerClientOptions,
-  RequestOptions,
-  TwitterEndpoint,
-  SearchProduct,
-  SearchParams,
-  TweetDetailParams,
-  TweetRepliesParams,
-  UserProfileParams,
-  AboutProfileParams,
-  UserTweetsParams,
-  UserRepliesParams,
-  FollowersParams,
-  FollowingParams,
-  VerifiedFollowersParams,
-  JsonObject,
-  JsonValue,
-  // Response types
-  BaseResponse,
-  TwitterAuthor,
-  Tweet,
-  SearchResponse,
-  TweetDetailResponse,
-  TweetRepliesResponse,
-  UserProfile,
-  AboutProfileResponse,
-  UserTweetsResponse,
-  UserRepliesResponse,
-  AccountEntry,
-  FollowersResponse,
-  FollowingResponse,
-} from './types';
+export { FetchLayerTwitter, createTwitterClient, parseTweetDate, DEFAULT_BASE_URL } from './client';
+export type { WatchSearchOptions } from './client';
+export type * from './types';

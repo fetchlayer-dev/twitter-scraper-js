@@ -1,11 +1,30 @@
 # FetchLayer Twitter/X SDK for JavaScript & TypeScript
 
-> Twitter/X scraper & API client: tweets, profiles, followers and replies as JSON.
+<p align="center">
+<a href="https://fetchlayer.dev/twitter-scraper">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/fetchlayer-dev/twitter-scraper-js/main/assets/banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/fetchlayer-dev/twitter-scraper-js/main/assets/banner-light.svg">
+  <img alt="FetchLayer for X: official X (Twitter) SDK for JavaScript and TypeScript" src="https://raw.githubusercontent.com/fetchlayer-dev/twitter-scraper-js/main/assets/banner.png" width="100%">
+</picture>
+</a>
+</p>
 
-[![npm](https://img.shields.io/npm/v/@fetchlayer/twitter)](https://www.npmjs.com/package/@fetchlayer/twitter)
-[![license](https://img.shields.io/npm/l/@fetchlayer/twitter)](https://github.com/fetchlayer-dev/twitter-scraper-js/blob/main/LICENSE)
-[![types](https://img.shields.io/npm/types/@fetchlayer/twitter)](https://www.npmjs.com/package/@fetchlayer/twitter)
-[![docs](https://img.shields.io/badge/docs-fetchlayer.dev-111)](https://fetchlayer.dev/documentation/twitter)
+<p align="center">
+<a href="https://fetchlayer.dev/"><img alt="requests today" src="https://img.shields.io/endpoint?url=https%3A%2F%2Ffetchlayer.dev%2Fapi%2Fbadge%2Frequests-today&amp;style=for-the-badge&amp;color=818cf8&amp;labelColor=111111"></a>&nbsp;
+<a href="https://status.fetchlayer.dev/"><img alt="uptime" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fstatus.fetchlayer.dev%2Fbadge%2Ffetchlayer%2Fuptime.json%3Fdays%3D30%26component%3Dapi%26label%3Duptime&amp;style=for-the-badge&amp;color=818cf8&amp;labelColor=111111"></a>&nbsp;
+<a href="https://fetchlayer.dev/mcp"><img alt="MCP tools" src="https://img.shields.io/endpoint?url=https%3A%2F%2Ffetchlayer.dev%2Fapi%2Fbadge%2Fmcp-tools&amp;style=for-the-badge&amp;color=818cf8&amp;labelColor=111111"></a>&nbsp;
+<a href="https://fetchlayer.dev/documentation"><img alt="platforms" src="https://img.shields.io/endpoint?url=https%3A%2F%2Ffetchlayer.dev%2Fapi%2Fbadge%2Fplatforms&amp;style=for-the-badge&amp;color=818cf8&amp;labelColor=111111"></a>
+</p>
+
+<p align="center">
+<a href="https://www.npmjs.com/package/@fetchlayer/twitter"><img alt="npm" src="https://img.shields.io/npm/v/@fetchlayer/twitter"></a>&nbsp;
+<a href="https://github.com/fetchlayer-dev/twitter-scraper-js/blob/main/LICENSE"><img alt="license" src="https://img.shields.io/npm/l/@fetchlayer/twitter"></a>&nbsp;
+<a href="https://fetchlayer.dev/documentation/twitter"><img alt="docs" src="https://img.shields.io/badge/docs-fetchlayer.dev-111"></a>&nbsp;
+<a href="https://www.npmjs.com/package/@fetchlayer/twitter"><img alt="types" src="https://img.shields.io/npm/types/@fetchlayer/twitter"></a>
+</p>
+
+> Twitter/X scraper & API client: tweets, profiles, followers and replies as JSON.
 
 The official JavaScript & TypeScript SDK for the [FetchLayer](https://fetchlayer.dev/) Twitter/X API. FetchLayer is the public-data API for 41 platforms — Reddit, X/Twitter, TikTok, Instagram, YouTube, app-store and Google reviews, ad libraries, storefronts and search — over REST or as an [MCP server](https://fetchlayer.dev/mcp) for AI agents.
 
@@ -70,14 +89,15 @@ console.log(results);
 
 ---
 
-## Why use this instead of X's official API
+## What you get
 
-| Problem | FetchLayer |
-| --- | --- |
-| Complex OAuth setup (4 keys to manage) | Single API key |
-| Follower graph requires Pro tier ($5K/mo) | Followers, following, verified followers included |
-| Maintaining scraping infra is a full-time job | `npm install` and done |
-| You need tweets, profiles, AND followers | 10 methods, one SDK |
+- **One API key**, no OAuth app and no X developer account.
+- **Typed responses**: every field of every endpoint is in the TypeScript types, generated from the [API reference](https://fetchlayer.dev/documentation/twitter).
+- **Search, posts, threads, quotes, replies, video transcripts, profiles, followers and following**: 13 methods in one SDK.
+- **Built-in paging, retries and a live search monitor** (`paginate`, `searchTweets`, `watchSearch`).
+- Pay per request; top-up credits never expire. See [pricing](https://fetchlayer.dev/pricing).
+
+Need real-time tweet search? See **[twitter-search-api](https://github.com/fetchlayer-dev/twitter-search-api)**: a live search monitor, keyword alerts, an operator cookbook, CSV export and measured freshness numbers.
 
 ---
 
@@ -92,6 +112,9 @@ const twitter = new FetchLayerTwitter({ apiKey });
 | `twitter.search(params)` | Search tweets by keyword (Top, Latest, People, Media, Lists) |
 | `twitter.getTweetDetail(params)` | Get a specific tweet by ID |
 | `twitter.getTweetReplies(params)` | Fetch replies to a tweet |
+| `twitter.getTweetQuotes(params)` | Get the posts that quote a post |
+| `twitter.getTweetThread(params)` | Get a whole thread from any post in it |
+| `twitter.getVideoTranscript(params)` | Get a post's video transcript |
 | `twitter.getUserProfile(params)` | Get user profile, bio, follower count |
 | `twitter.getAboutProfile(params)` | Get extended profile metadata (category, business type) |
 | `twitter.getUserTweets(params)` | Get recent tweets from a user |
@@ -99,6 +122,9 @@ const twitter = new FetchLayerTwitter({ apiKey });
 | `twitter.getFollowers(params)` | Get accounts following a user |
 | `twitter.getFollowing(params)` | Get accounts a user follows |
 | `twitter.getVerifiedFollowers(params)` | Get verified accounts following a user |
+| `twitter.paginate(endpoint, params)` | Async-iterate pages of any list, following `nextCursor` |
+| `twitter.searchTweets(params)` | Async-iterate search results tweet by tweet |
+| `twitter.watchSearch(params)` | Live monitor: poll Latest and yield each new tweet once |
 
 ---
 
@@ -124,9 +150,9 @@ for (const tweet of results.tweets ?? []) {
 ```ts
 const { profile } = await twitter.getUserProfile({ handle: "openai" });
 
-console.log(`${profile.name} (@${profile.handle})`);
-console.log(`Followers: ${profile.followersCount?.toLocaleString()}`);
-console.log(`Bio: ${profile.description}`);
+console.log(`${profile?.name} (@${profile?.handle})`);
+console.log(`Followers: ${profile?.followersCount?.toLocaleString()}`);
+console.log(`Bio: ${profile?.description}`);
 ```
 
 ### Get followers
@@ -156,45 +182,56 @@ console.log(`${verified.profiles?.length ?? 0} verified followers`);
 ### Paginate through results
 
 ```ts
-// Search with pagination
+// Pass a response's nextCursor back as cursor, with the same other parameters
 const page1 = await twitter.search({ query: "AI", product: "Latest", count: 50 });
-
 if (page1.nextCursor) {
-  const page2 = await twitter.search({
-    query: "AI",
-    product: "Latest",
-    count: 50,
-    cursor: page1.nextCursor,
-  });
+  const page2 = await twitter.search({ query: "AI", product: "Latest", count: 50, cursor: page1.nextCursor });
 }
 
-// Followers pagination works the same way
-let cursor: string | undefined;
-do {
-  const page = await twitter.getFollowers({
-    handle: "openai",
-    count: 100,
-    ...(cursor ? { cursor } : {}),
-  });
-  cursor = page.nextCursor ?? undefined;
-  // Process page.profiles...
-} while (cursor);
+// Or let the SDK follow the cursors for you
+for await (const page of twitter.paginate("followers", { handle: "openai", count: 100 }, { maxPages: 5 })) {
+  console.log(page.profiles);
+}
+```
+
+### Watch a search live
+
+```ts
+// Polls the Latest tab every 15 s and yields each new tweet once (de-duplicated by id)
+for await (const tweet of twitter.watchSearch({ query: "typescript -filter:retweets", intervalSeconds: 15 })) {
+  console.log(tweet.createdAt, tweet.url, tweet.text);
+}
+```
+
+### Errors and retries
+
+Retryable errors (`retryable: true` in the body, for example a 503 with a `Retry-After` header) are retried for you, up to `maxRetries` (default 3). Anything else throws a `FetchLayerError` with `status`, `code`, `retryable` and `requestId`:
+
+```ts
+import { FetchLayerError } from "@fetchlayer/twitter";
+
+try {
+  await twitter.search({ query: "" });
+} catch (err) {
+  if (err instanceof FetchLayerError) console.error(err.status, err.code, err.requestId);
+}
 ```
 
 ---
 
 ## TypeScript
 
-Every method takes an optional response type, so you can type the fields you use:
+Every request and response is typed, generated from the live [OpenAPI spec](https://fetchlayer.dev/documentation/twitter/openapi.json) (`Tweet`, `TwitterUser`, `SearchParams`, `SearchResponse`, …). Optional fields are typed `T | null`, so use `?.`:
 
 ```ts
-type Search = { tweets: { id: string; text: string; author: { handle: string }; counts: { likes: number } }[]; nextCursor: string | null };
+import type { Tweet } from "@fetchlayer/twitter";
 
-const data = await twitter.search<Search>({ query: "typescript" });
-for (const tweet of data.tweets) console.log(tweet.author.handle, tweet.counts.likes);
+const { tweets = [] } = await twitter.search({ query: "typescript", product: "Latest" });
+const top: Tweet | undefined = tweets.sort((a, b) => (b.counts?.likes ?? 0) - (a.counts?.likes ?? 0))[0];
+console.log(top?.author?.handle, top?.counts?.likes);
 ```
 
-The full response shape of every endpoint is in the [Twitter/X API reference](https://fetchlayer.dev/documentation/twitter).
+Each method also takes an optional response type parameter if you want your own shape: `twitter.search<MyShape>(…)`.
 
 ---
 
@@ -205,12 +242,14 @@ Copy this into your agent's instructions or a coding assistant:
 ```ts
 // npm i @fetchlayer/twitter   ·   export FETCHLAYER_API_KEY=...   (free key: https://fetchlayer.dev/signin)
 import { FetchLayerTwitter } from "@fetchlayer/twitter";
-const twitter = new FetchLayerTwitter({ apiKey: process.env.FETCHLAYER_API_KEY! });
+const twitter = new FetchLayerTwitter(); // reads FETCHLAYER_API_KEY
 const { tweets, nextCursor } = await twitter.search({ query: "your brand", product: "Latest", count: 20 });
-for (const t of tweets ?? []) console.log(`@${t.author.handle}: ${t.text} (${t.counts.likes} likes)`);
+for (const t of tweets ?? []) console.log(`@${t.author?.handle}: ${t.text} (${t.counts?.likes} likes)`);
 ```
 
 Field names follow the [FetchLayer Twitter/X API reference](https://fetchlayer.dev/documentation/twitter). Paging: pass a response's `nextCursor` back as `cursor` with the same other parameters. Prefer no code? Connect FetchLayer's [MCP server](https://fetchlayer.dev/mcp) to Claude, Cursor or any MCP client and ask in plain English.
+
+[AGENTS.md](AGENTS.md) tells coding agents (Claude Code, Codex, Cursor, Copilot) how to use this SDK correctly: paging, errors and costs. [llms.txt](llms.txt) is a compact summary for LLM context.
 
 ---
 
@@ -218,7 +257,13 @@ Field names follow the [FetchLayer Twitter/X API reference](https://fetchlayer.d
 
 All official [FetchLayer](https://fetchlayer.dev/) SDKs live in the [fetchlayer-dev](https://github.com/fetchlayer-dev) organization:
 
+- [@fetchlayer/sdk](https://github.com/fetchlayer-dev/fetchlayer-js) — every platform in one typed JavaScript & TypeScript client (`npm i @fetchlayer/sdk`)
+- [fetchlayer-go](https://github.com/fetchlayer-dev/fetchlayer-go) — the Go SDK, every platform (`go get github.com/fetchlayer-dev/fetchlayer-go`)
+- [fetchlayer-rust](https://github.com/fetchlayer-dev/fetchlayer-rust) — the Rust SDK, every platform, async and blocking (`cargo add fetchlayer`)
+- [fetchlayer-python](https://github.com/fetchlayer-dev/fetchlayer-python) — the Python SDK, every platform, sync and async (`pip install fetchlayer`)
+- [twitter-search-api](https://github.com/fetchlayer-dev/twitter-search-api): real-time X (Twitter) search recipes, a live monitor, alerts and an operator cookbook
 - [@fetchlayer/reddit](https://github.com/fetchlayer-dev/reddit-scraper-js) — Reddit (`npm i @fetchlayer/reddit`)
+- [@fetchlayer/tiktok](https://github.com/fetchlayer-dev/tiktok-scraper-js) — TikTok videos, profiles, comments, hashtags and transcripts (`npm i @fetchlayer/tiktok`)
 - [@fetchlayer/youtube](https://github.com/fetchlayer-dev/youtube-scraper-js) — YouTube comments & transcripts (`npm i @fetchlayer/youtube`)
 - [@fetchlayer/appstore](https://github.com/fetchlayer-dev/appstore-scraper-js) — App Store reviews (`npm i @fetchlayer/appstore`)
 

@@ -1,7 +1,7 @@
 {
   "name": "@fetchlayer/twitter",
-  "version": "0.1.0",
-  "description": "Official FetchLayer SDK for X/Twitter data. Search tweets, get profiles, pull followers, and scrape replies with JavaScript and TypeScript.",
+  "version": "0.2.0",
+  "description": "FetchLayer X (Twitter) SDK for JavaScript and TypeScript: real-time tweet search, profiles, followers, replies, threads and quotes as typed JSON.",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -17,6 +17,8 @@
   },
   "files": [
     "dist",
+    "AGENTS.md",
+    "llms.txt",
     "README.md",
     "LICENSE"
   ],
@@ -38,6 +40,9 @@
     "x-api",
     "twitter-scraper",
     "x-scraper",
+    "twitter-search-api",
+    "tweet-search",
+    "real-time",
     "scrape-twitter",
     "scrape-x",
     "tweet",
@@ -55,6 +60,7 @@
     "build": "tsup",
     "dev": "tsup --watch",
     "lint": "tsc --noEmit",
+    "gen:types": "curl -s https://fetchlayer.dev/documentation/twitter/openapi.json -o /tmp/fl-twitter-openapi.json && python3 scripts/gen-types.py /tmp/fl-twitter-openapi.json > src/generated.ts",
     "test": "vitest run",
     "prepublishOnly": "npm run build && npm run lint && npm run test"
   },
