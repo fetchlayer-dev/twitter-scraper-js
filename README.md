@@ -1,19 +1,23 @@
 # FetchLayer Twitter/X SDK for JavaScript & TypeScript
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/fetchlayer-dev/twitter-scraper-js/main/assets/banner-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/fetchlayer-dev/twitter-scraper-js/main/assets/banner-light.svg">
   <img alt="FetchLayer for X: official X (Twitter) SDK for JavaScript and TypeScript" src="https://raw.githubusercontent.com/fetchlayer-dev/twitter-scraper-js/main/assets/banner.png" width="100%">
 </picture>
+</p>
 
-[![npm](https://img.shields.io/npm/v/@fetchlayer/twitter)](https://www.npmjs.com/package/@fetchlayer/twitter)
-[![license](https://img.shields.io/npm/l/@fetchlayer/twitter)](https://github.com/fetchlayer-dev/twitter-scraper-js/blob/main/LICENSE)
-[![types](https://img.shields.io/npm/types/@fetchlayer/twitter)](https://www.npmjs.com/package/@fetchlayer/twitter)
-[![docs](https://img.shields.io/badge/docs-fetchlayer.dev-111)](https://fetchlayer.dev/documentation/twitter)
-[![platforms](https://img.shields.io/endpoint?url=https%3A%2F%2Ffetchlayer.dev%2Fapi%2Fbadge%2Fplatforms&style=flat)](https://fetchlayer.dev/documentation)
-[![requests today](https://img.shields.io/endpoint?url=https%3A%2F%2Ffetchlayer.dev%2Fapi%2Fbadge%2Frequests-today&style=flat)](https://fetchlayer.dev/)
-[![MCP tools](https://img.shields.io/endpoint?url=https%3A%2F%2Ffetchlayer.dev%2Fapi%2Fbadge%2Fmcp-tools&style=flat)](https://fetchlayer.dev/mcp)
-[![uptime](https://status.fetchlayer.dev/badge/fetchlayer/uptime.svg?days=30&label=uptime&component=api)](https://status.fetchlayer.dev/)
+<p align="center">
+  <a href="https://www.npmjs.com/package/@fetchlayer/twitter"><img alt="npm" src="https://img.shields.io/npm/v/@fetchlayer/twitter"></a>
+  <a href="https://github.com/fetchlayer-dev/twitter-scraper-js/blob/main/LICENSE"><img alt="license" src="https://img.shields.io/npm/l/@fetchlayer/twitter"></a>
+  <a href="https://www.npmjs.com/package/@fetchlayer/twitter"><img alt="types" src="https://img.shields.io/npm/types/@fetchlayer/twitter"></a>
+  <a href="https://fetchlayer.dev/documentation/twitter"><img alt="docs" src="https://img.shields.io/badge/docs-fetchlayer.dev-111"></a>
+  <a href="https://fetchlayer.dev/documentation"><img alt="platforms" src="https://img.shields.io/endpoint?url=https%3A%2F%2Ffetchlayer.dev%2Fapi%2Fbadge%2Fplatforms&amp;style=flat"></a>
+  <a href="https://fetchlayer.dev/"><img alt="requests today" src="https://img.shields.io/endpoint?url=https%3A%2F%2Ffetchlayer.dev%2Fapi%2Fbadge%2Frequests-today&amp;style=flat"></a>
+  <a href="https://fetchlayer.dev/mcp"><img alt="MCP tools" src="https://img.shields.io/endpoint?url=https%3A%2F%2Ffetchlayer.dev%2Fapi%2Fbadge%2Fmcp-tools&amp;style=flat"></a>
+  <a href="https://status.fetchlayer.dev/"><img alt="uptime" src="https://status.fetchlayer.dev/badge/fetchlayer/uptime.svg?days=30&amp;label=uptime&amp;component=api"></a>
+</p>
 
 > Twitter/X scraper & API client: tweets, profiles, followers and replies as JSON.
 
