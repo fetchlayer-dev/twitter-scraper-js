@@ -10,8 +10,10 @@
 [![license](https://img.shields.io/npm/l/@fetchlayer/twitter)](https://github.com/fetchlayer-dev/twitter-scraper-js/blob/main/LICENSE)
 [![types](https://img.shields.io/npm/types/@fetchlayer/twitter)](https://www.npmjs.com/package/@fetchlayer/twitter)
 [![docs](https://img.shields.io/badge/docs-fetchlayer.dev-111)](https://fetchlayer.dev/documentation/twitter)
-[![uptime](https://status.fetchlayer.dev/badge/fetchlayer/uptime.svg?days=30&label=uptime&component=api)](https://status.fetchlayer.dev/)
+[![requests today](https://img.shields.io/endpoint?url=https%3A%2F%2Ffetchlayer.dev%2Fapi%2Fbadge%2Frequests-today&style=flat)](https://fetchlayer.dev/)
+[![MCP tools](https://img.shields.io/endpoint?url=https%3A%2F%2Ffetchlayer.dev%2Fapi%2Fbadge%2Fmcp-tools&style=flat)](https://fetchlayer.dev/mcp)
 <!-- LIVE-BADGES -->
+[![uptime](https://status.fetchlayer.dev/badge/fetchlayer/uptime.svg?days=30&label=uptime&component=api)](https://status.fetchlayer.dev/)
 
 > Twitter/X scraper & API client: tweets, profiles, followers and replies as JSON.
 
@@ -250,6 +252,7 @@ All official [FetchLayer](https://fetchlayer.dev/) SDKs live in the [fetchlayer-
 - [fetchlayer-go](https://github.com/fetchlayer-dev/fetchlayer-go) — the Go SDK, every platform (`go get github.com/fetchlayer-dev/fetchlayer-go`)
 - [twitter-search-api](https://github.com/fetchlayer-dev/twitter-search-api): real-time X (Twitter) search recipes, a live monitor, alerts and an operator cookbook
 - [@fetchlayer/reddit](https://github.com/fetchlayer-dev/reddit-scraper-js) — Reddit (`npm i @fetchlayer/reddit`)
+- [@fetchlayer/tiktok](https://github.com/fetchlayer-dev/tiktok-scraper-js) — TikTok videos, profiles, comments, hashtags and transcripts (`npm i @fetchlayer/tiktok`)
 - [@fetchlayer/youtube](https://github.com/fetchlayer-dev/youtube-scraper-js) — YouTube comments & transcripts (`npm i @fetchlayer/youtube`)
 - [@fetchlayer/appstore](https://github.com/fetchlayer-dev/appstore-scraper-js) — App Store reviews (`npm i @fetchlayer/appstore`)
 
