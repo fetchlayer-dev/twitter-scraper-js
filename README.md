@@ -6,13 +6,14 @@
   <img alt="FetchLayer for X: official X (Twitter) SDK for JavaScript and TypeScript" src="https://raw.githubusercontent.com/fetchlayer-dev/twitter-scraper-js/main/assets/banner.png" width="100%">
 </picture>
 
-> Twitter/X scraper & API client: tweets, profiles, followers and replies as JSON.
-
 [![npm](https://img.shields.io/npm/v/@fetchlayer/twitter)](https://www.npmjs.com/package/@fetchlayer/twitter)
 [![license](https://img.shields.io/npm/l/@fetchlayer/twitter)](https://github.com/fetchlayer-dev/twitter-scraper-js/blob/main/LICENSE)
 [![types](https://img.shields.io/npm/types/@fetchlayer/twitter)](https://www.npmjs.com/package/@fetchlayer/twitter)
 [![docs](https://img.shields.io/badge/docs-fetchlayer.dev-111)](https://fetchlayer.dev/documentation/twitter)
 [![uptime](https://status.fetchlayer.dev/badge/fetchlayer/uptime.svg?days=30&label=uptime&component=api)](https://status.fetchlayer.dev/)
+<!-- LIVE-BADGES -->
+
+> Twitter/X scraper & API client: tweets, profiles, followers and replies as JSON.
 
 The official JavaScript & TypeScript SDK for the [FetchLayer](https://fetchlayer.dev/) Twitter/X API. FetchLayer is the public-data API for 41 platforms — Reddit, X/Twitter, TikTok, Instagram, YouTube, app-store and Google reviews, ad libraries, storefronts and search — over REST or as an [MCP server](https://fetchlayer.dev/mcp) for AI agents.
 
@@ -245,6 +246,8 @@ Field names follow the [FetchLayer Twitter/X API reference](https://fetchlayer.d
 
 All official [FetchLayer](https://fetchlayer.dev/) SDKs live in the [fetchlayer-dev](https://github.com/fetchlayer-dev) organization:
 
+- [@fetchlayer/sdk](https://github.com/fetchlayer-dev/fetchlayer-js) — every platform in one typed JavaScript & TypeScript client (`npm i @fetchlayer/sdk`)
+- [fetchlayer-go](https://github.com/fetchlayer-dev/fetchlayer-go) — the Go SDK, every platform (`go get github.com/fetchlayer-dev/fetchlayer-go`)
 - [twitter-search-api](https://github.com/fetchlayer-dev/twitter-search-api): real-time X (Twitter) search recipes, a live monitor, alerts and an operator cookbook
 - [@fetchlayer/reddit](https://github.com/fetchlayer-dev/reddit-scraper-js) — Reddit (`npm i @fetchlayer/reddit`)
 - [@fetchlayer/youtube](https://github.com/fetchlayer-dev/youtube-scraper-js) — YouTube comments & transcripts (`npm i @fetchlayer/youtube`)
